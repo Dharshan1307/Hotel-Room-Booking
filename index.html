@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Hotel Room Booking</title>
+
+<style>
+*{
+    box-sizing:border-box;
+    font-family: Arial, sans-serif;
+}
+
+/* BACKGROUND */
+body{
+    margin:0;
+    height:100vh;
+    background:
+        linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)),
+        url("https://images.unsplash.com/photo-1566073771259-6a8506099945");
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* FORM CARD */
+.container{
+    width:380px;
+    background:rgba(255,255,255,0.95);
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 20px rgba(0,0,0,0.4);
+}
+
+h2{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+label{
+    font-weight:bold;
+    margin-top:10px;
+    display:block;
+}
+
+input,select{
+    width:100%;
+    padding:10px;
+    margin-top:6px;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    margin-top:20px;
+    background:#28a745;
+    color:white;
+    border:none;
+    font-size:16px;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#1e7e34;
+}
+
+/* POPUP */
+.popup{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.6);
+    justify-content:center;
+    align-items:center;
+}
+
+.popup-content{
+    background:#fff;
+    width:320px;
+    padding:20px;
+    border-radius:8px;
+    text-align:center;
+    animation:zoom .3s;
+}
+
+@keyframes zoom{
+    from{transform:scale(.7);opacity:0}
+    to{transform:scale(1);opacity:1}
+}
+
+.close{
+    float:right;
+    font-size:22px;
+    cursor:pointer;
+    color:red;
+}
+
+@media(max-width:600px){
+    .container{
+        width:100%;
+        margin:10px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Hotel Room Booking</h2>
+
+    <label>Name</label>
+    <input type="text" id="name" placeholder="Enter your name">
+
+    <label>Room Type</label>
+    <select id="room">
+        <option value="1000">Single Room - ₹1000</option>
+        <option value="2000">Double Room - ₹2000</option>
+        <option value="3000">Deluxe Room - ₹3000</option>
+    </select>
+
+    <label>Check-In Date</label>
+    <input type="date" id="checkin">
+
+    <label>No. of Days</label>
+    <input type="number" id="days" min="1" value="1">
+
+    <button onclick="bookRoom()">Book Room</button>
+</div>
+
+<!-- POPUP -->
+<div class="popup" id="popup">
+    <div class="popup-content">
+        <span class="close" onclick="closePopup()">&times;</span>
+        <div id="result"></div>
+    </div>
+</div>
+
+<script>
+function bookRoom(){
+    let name = document.getElementById("name").value;
+    let roomPrice = document.getElementById("room").value;
+    let roomText = document.getElementById("room").selectedOptions[0].text;
+    let checkin = document.getElementById("checkin").value;
+    let days = document.getElementById("days").value;
+
+    if(name=="" || checkin==""){
+        alert("Please fill all details");
+        return;
+    }
+
+    let total = roomPrice * days;
+
+    document.getElementById("result").innerHTML = `
+        <h3>Booking Confirmed ✅</h3>
+        <p><b>Name:</b> ${name}</p>
+        <p><b>Room:</b> ${roomText}</p>
+        <p><b>Check-In:</b> ${checkin}</p>
+        <p><b>Days:</b> ${days}</p>
+        <p><b>Total:</b> ₹${total}</p>
+    `;
+
+    document.getElementById("popup").style.display="flex";
+}
+
+function closePopup(){
+    document.getElementById("popup").style.display="none";
+}
+</script>
+
+</body>
+</html>
